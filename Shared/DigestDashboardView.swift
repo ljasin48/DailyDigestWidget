@@ -5,31 +5,34 @@ struct DigestDashboardView: View {
     var compact: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 6 : 7) {
+        VStack(alignment: .leading, spacing: 0) {
             weatherCard
+            sectionDivider
             calendarCard
-            HStack(alignment: .top, spacing: 6) {
+            sectionDivider
+            HStack(alignment: .top, spacing: 0) {
                 quotesCard(
                     title: "Markets · \(snapshot.markets.first?.sessionLabel ?? "Close")",
                     icon: "chart.line.uptrend.xyaxis",
                     quotes: snapshot.markets,
                     upFill: DigestTheme.marketUpFill,
-                    upBorder: DigestTheme.marketUpBorder,
-                    downFill: DigestTheme.marketDownFill,
-                    downBorder: DigestTheme.marketDownBorder
+                    downFill: DigestTheme.marketDownFill
                 )
+                Rectangle()
+                    .fill(DigestTheme.sectionDivider)
+                    .frame(width: 1)
                 quotesCard(
                     title: "Crypto · live",
                     icon: "bitcoinsign.circle.fill",
                     quotes: snapshot.crypto,
                     upFill: DigestTheme.cryptoUpFill,
-                    upBorder: DigestTheme.cryptoUpBorder,
-                    downFill: DigestTheme.cryptoDownFill,
-                    downBorder: DigestTheme.cryptoDownBorder
+                    downFill: DigestTheme.cryptoDownFill
                 )
             }
+            sectionDivider
             newsCard
             footer
+                .padding(.top, compact ? 6 : 7)
         }
         .foregroundStyle(DigestTheme.text)
     }
@@ -87,14 +90,7 @@ struct DigestDashboardView: View {
                 }
             }
         }
-        .digestCard(
-            compact: compact,
-            style: DigestCardStyle(
-                fill: DigestTheme.weatherFill,
-                border: DigestTheme.weatherBorder,
-                accent: DigestTheme.weatherAccent
-            )
-        )
+        .digestSection(compact: compact, fill: DigestTheme.weatherFill)
     }
 
     private var calendarCard: some View {
@@ -136,14 +132,7 @@ struct DigestDashboardView: View {
                 }
             }
         }
-        .digestCard(
-            compact: compact,
-            style: DigestCardStyle(
-                fill: DigestTheme.calendarFill,
-                border: DigestTheme.calendarBorder,
-                accent: DigestTheme.calendarAccent
-            )
-        )
+        .digestSection(compact: compact, fill: DigestTheme.calendarFill)
     }
 
     private func quotesCard(
@@ -151,9 +140,7 @@ struct DigestDashboardView: View {
         icon: String,
         quotes: [MarketQuote],
         upFill: Color,
-        upBorder: Color,
-        downFill: Color,
-        downBorder: Color
+        downFill: Color
     ) -> some View {
         let rising = quotesMove(quotes) >= 0
         let accent = rising ? DigestTheme.up : DigestTheme.down
@@ -172,14 +159,8 @@ struct DigestDashboardView: View {
                 }
             }
         }
-        .digestCard(
-            compact: compact,
-            style: DigestCardStyle(
-                fill: rising ? upFill : downFill,
-                border: rising ? upBorder : downBorder,
-                accent: accent
-            )
-        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .digestSection(compact: compact, fill: rising ? upFill : downFill)
     }
 
     private var newsCard: some View {
@@ -202,14 +183,13 @@ struct DigestDashboardView: View {
                 }
             }
         }
-        .digestCard(
-            compact: compact,
-            style: DigestCardStyle(
-                fill: DigestTheme.newsFill,
-                border: DigestTheme.newsBorder,
-                accent: DigestTheme.newsAccent
-            )
-        )
+        .digestSection(compact: compact, fill: DigestTheme.newsFill)
+    }
+
+    private var sectionDivider: some View {
+        Rectangle()
+            .fill(DigestTheme.sectionDivider)
+            .frame(height: 1)
     }
 
     private var footer: some View {
@@ -308,14 +288,11 @@ struct DigestDashboardView: View {
 }
 
 private extension View {
-    func digestCard(compact: Bool, style: DigestCardStyle) -> some View {
+    func digestSection(compact: Bool, fill: Color) -> some View {
         self
-            .padding(compact ? 8 : 9)
+            .padding(.horizontal, compact ? 8 : 9)
+            .padding(.vertical, compact ? 7 : 8)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(style.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(style.border, lineWidth: 1.5)
-            )
+            .background(fill)
     }
 }

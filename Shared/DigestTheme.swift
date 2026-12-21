@@ -4,6 +4,7 @@ enum DigestTheme {
     static let background = Color(red: 0.05, green: 0.06, blue: 0.09)
     static let card = Color(red: 0.20, green: 0.23, blue: 0.31)
     static let cardBorder = Color(red: 0.52, green: 0.60, blue: 0.74)
+    static let sectionDivider = Color(red: 0.55, green: 0.57, blue: 0.62)
     static let label = Color(red: 0.78, green: 0.83, blue: 0.91)
     static let text = Color(red: 0.96, green: 0.97, blue: 0.99)
     static let accent = Color(red: 0.55, green: 0.76, blue: 1.0)
@@ -37,10 +38,4 @@ enum DigestTheme {
     static let cryptoUpBorder = Color(red: 0.36, green: 0.80, blue: 0.70)
     static let cryptoDownFill = Color(red: 0.32, green: 0.14, blue: 0.18)
     static let cryptoDownBorder = Color(red: 0.94, green: 0.52, blue: 0.58)
-}
-
-struct DigestCardStyle {
-    var fill: Color
-    var border: Color
-    var accent: Color
 }
