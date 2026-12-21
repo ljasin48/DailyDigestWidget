@@ -219,7 +219,7 @@ struct DigestDashboardView: View {
             Text("Updated \(snapshot.generatedAt.formatted(date: .omitted, time: .shortened))")
         }
         .font(.caption2.weight(.semibold))
-        .foregroundStyle(DigestTheme.label)
+        .foregroundStyle(DigestTheme.text)
         .padding(.horizontal, 2)
     }
 

@@ -2,6 +2,7 @@ import SwiftUI
 
 enum DigestTheme {
     static let background = Color(red: 0.05, green: 0.06, blue: 0.09)
+    static let widgetBackground = Color(red: 0.05, green: 0.06, blue: 0.09).opacity(0.58)
     static let card = Color(red: 0.20, green: 0.23, blue: 0.31)
     static let cardBorder = Color(red: 0.52, green: 0.60, blue: 0.74)
     static let label = Color(red: 0.78, green: 0.83, blue: 0.91)

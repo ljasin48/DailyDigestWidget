@@ -14,7 +14,9 @@ struct DailyDigestHomeWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: DigestTimelineProvider()) { entry in
             DigestWidgetEntryView(entry: entry)
-                .containerBackground(DigestTheme.background, for: .widget)
+                .containerBackground(for: .widget) {
+                    DigestTheme.widgetBackground
+                }
         }
         .configurationDisplayName("Daily Digest")
         .description("Weather, calendar, news, markets, and crypto at a glance.")
