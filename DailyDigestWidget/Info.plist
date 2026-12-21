@@ -22,8 +22,12 @@
 	<string>1</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Daily Digest shows today’s events on the home screen widget.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Daily Digest uses your location to show local weather.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Daily Digest shows how many reminders are due today.</string>
+	<key>NSWidgetWantsLocation</key>
+	<true/>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

@@ -21,5 +21,9 @@ enum DigestPermissions {
             _ = try? await store.requestAccess(to: .event)
             _ = try? await store.requestAccess(to: .reminder)
         }
+        await MainActor.run {
+            DigestLocationProvider.shared.requestPermission()
+        }
+        _ = await DigestLocationProvider.shared.currentPlace()
     }
 }

@@ -3,9 +3,7 @@ import Foundation
 enum DigestConfig {
     static let appGroupID = "group.com.ljasin.DailyDigest"
     static let cacheKey = "digest.snapshot"
-    static let defaultLatitude = 40.7128
-    static let defaultLongitude = -74.0060
-    static let defaultPlaceName = "New York"
+    static let unknownPlaceName = "Location needed"
 }
 
 struct DigestSnapshot: Codable, Hashable {

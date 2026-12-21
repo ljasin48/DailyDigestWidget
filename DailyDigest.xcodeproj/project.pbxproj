@@ -28,6 +28,8 @@
 		A10000000000000000000013 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* SwiftUI.framework */; };
 		A10000000000000000000014 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* WidgetKit.framework */; };
 		A10000000000000000000015 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* SwiftUI.framework */; };
+		A10000000000000000000016 /* DigestLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* DigestLocation.swift */; };
+		A10000000000000000000017 /* DigestLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* DigestLocation.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +75,7 @@
 		A20000000000000000000010 /* DailyDigestWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyDigestWidget.entitlements; sourceTree = "<group>"; };
 		A20000000000000000000012 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		A20000000000000000000013 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A20000000000000000000016 /* DigestLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigestLocation.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +140,7 @@
 				A20000000000000000000004 /* SampleDigest.swift */,
 				A20000000000000000000005 /* DigestStore.swift */,
 				A20000000000000000000006 /* DigestFetcher.swift */,
+				A20000000000000000000016 /* DigestLocation.swift */,
 				A20000000000000000000007 /* DigestTheme.swift */,
 				A20000000000000000000008 /* DigestDashboardView.swift */,
 			);
@@ -266,6 +270,7 @@
 				A10000000000000000000004 /* SampleDigest.swift in Sources */,
 				A10000000000000000000005 /* DigestStore.swift in Sources */,
 				A10000000000000000000006 /* DigestFetcher.swift in Sources */,
+				A10000000000000000000016 /* DigestLocation.swift in Sources */,
 				A10000000000000000000007 /* DigestTheme.swift in Sources */,
 				A10000000000000000000008 /* DigestDashboardView.swift in Sources */,
 			);
@@ -280,6 +285,7 @@
 				A1000000000000000000000D /* SampleDigest.swift in Sources */,
 				A1000000000000000000000E /* DigestStore.swift in Sources */,
 				A1000000000000000000000F /* DigestFetcher.swift in Sources */,
+				A10000000000000000000017 /* DigestLocation.swift in Sources */,
 				A10000000000000000000010 /* DigestTheme.swift in Sources */,
 				A10000000000000000000011 /* DigestDashboardView.swift in Sources */,
 			);
@@ -339,7 +345,7 @@
 				CODE_SIGN_ENTITLEMENTS = DailyDigest/DailyDigest.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DailyDigest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -364,7 +370,7 @@
 				CODE_SIGN_ENTITLEMENTS = DailyDigest/DailyDigest.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DailyDigest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -387,7 +393,7 @@
 				CODE_SIGN_ENTITLEMENTS = DailyDigestWidget/DailyDigestWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DailyDigestWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -412,7 +418,7 @@
 				CODE_SIGN_ENTITLEMENTS = DailyDigestWidget/DailyDigestWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DailyDigestWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

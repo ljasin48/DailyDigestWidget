@@ -5,10 +5,10 @@ struct DigestDashboardView: View {
     var compact: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 8 : 10) {
+        VStack(alignment: .leading, spacing: compact ? 6 : 7) {
             weatherCard
             calendarCard
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .top, spacing: 6) {
                 quotesCard(title: "Markets · \(snapshot.markets.first?.sessionLabel ?? "Close")", quotes: snapshot.markets)
                 quotesCard(title: "Crypto · live", quotes: snapshot.crypto)
             }
@@ -19,32 +19,33 @@ struct DigestDashboardView: View {
     }
 
     private var weatherCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: compact ? 5 : 6) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 1) {
                     Text(snapshot.generatedAt.formatted(.dateTime.weekday(.wide)).uppercased())
-                        .font(.caption.weight(.bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(DigestTheme.accent)
                     Text(snapshot.generatedAt.formatted(.dateTime.month(.wide).day()))
-                        .font(.title2.weight(.bold))
+                        .font((compact ? Font.headline : Font.title3).weight(.bold))
                     if let countdown = snapshot.nextEventCountdown {
                         Text(countdown)
-                            .font(.caption)
+                            .font(.caption2)
                             .foregroundStyle(DigestTheme.label)
                             .lineLimit(1)
                     }
                 }
                 Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: 1) {
                     Text("\(Int(snapshot.weather.temperatureF.rounded()))°")
-                        .font(.system(size: compact ? 28 : 34, weight: .bold))
+                        .font(.system(size: compact ? 24 : 28, weight: .bold))
                     Text("\(snapshot.weather.condition) · \(snapshot.placeName)")
-                        .font(.caption)
+                        .font(.caption2)
                         .foregroundStyle(DigestTheme.label)
+                        .lineLimit(1)
                 }
             }
 
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 weatherStat("High / Low", "\(Int(snapshot.weather.highF.rounded()))° / \(Int(snapshot.weather.lowF.rounded()))°")
                 if let aqi = snapshot.weather.aqi {
                     weatherStat("AQI", "\(aqi) \(snapshot.weather.aqiLabel ?? "")")
@@ -60,24 +61,23 @@ struct DigestDashboardView: View {
             if !compact, !snapshot.weather.hourly.isEmpty {
                 HStack {
                     ForEach(snapshot.weather.hourly.prefix(6)) { hour in
-                        VStack(spacing: 3) {
+                        VStack(spacing: 1) {
                             Text(hour.time.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated))))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(DigestTheme.label)
                             Text("\(Int(hour.temperatureF.rounded()))°")
-                                .font(.caption.weight(.bold))
+                                .font(.caption2.weight(.bold))
                         }
                         .frame(maxWidth: .infinity)
                     }
                 }
             }
         }
-        .padding(12)
-        .background(DigestTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .digestCard(compact: compact)
     }
 
     private var calendarCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: compact ? 4 : 5) {
             HStack {
                 Text("Calendar")
                     .font(.caption.weight(.bold))
@@ -94,77 +94,76 @@ struct DigestDashboardView: View {
                     .foregroundStyle(DigestTheme.label)
             } else {
                 ForEach(Array(snapshot.events.prefix(compact ? 2 : 3).enumerated()), id: \.element.id) { index, event in
-                    HStack(alignment: .top, spacing: 10) {
+                    HStack(alignment: .center, spacing: 8) {
                         RoundedRectangle(cornerRadius: 3)
                             .fill(DigestTheme.eventColors[index % DigestTheme.eventColors.count])
-                            .frame(width: 4)
-                        VStack(alignment: .leading, spacing: 1) {
+                            .frame(width: 4, height: compact ? 22 : 26)
+                        VStack(alignment: .leading, spacing: 0) {
                             Text(event.isAllDay ? "All day" : event.start.formatted(date: .omitted, time: .shortened))
-                                .font(.caption.weight(.bold))
+                                .font(.caption2.weight(.bold))
                                 .foregroundStyle(DigestTheme.accent)
                             Text(event.title)
-                                .font(.subheadline.weight(.semibold))
-                            if let location = event.location, !location.isEmpty {
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                            if !compact, let location = event.location, !location.isEmpty {
                                 Text(location)
-                                    .font(.caption)
+                                    .font(.caption2)
                                     .foregroundStyle(DigestTheme.label)
+                                    .lineLimit(1)
                             }
                         }
+                        Spacer(minLength: 0)
                     }
                 }
             }
         }
-        .padding(12)
-        .background(DigestTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .digestCard(compact: compact)
     }
 
     private func quotesCard(title: String, quotes: [MarketQuote]) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: compact ? 4 : 5) {
             Text(title)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(DigestTheme.label)
             ForEach(quotes) { quote in
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 0) {
                     Text(quote.name)
-                        .font(.caption.weight(.bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(DigestTheme.label)
                     Text(formatPrice(quote))
-                        .font(.headline.weight(.bold))
+                        .font(.subheadline.weight(.bold))
                     Text(formatChange(quote))
-                        .font(.caption.weight(.bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(quote.change >= 0 ? DigestTheme.up : DigestTheme.down)
                 }
             }
         }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(DigestTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .digestCard(compact: compact)
     }
 
     private var newsCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: compact ? 4 : 5) {
             Text("News")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(DigestTheme.label)
             ForEach(snapshot.headlines.prefix(compact ? 2 : 3)) { item in
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: 6) {
                     Circle()
                         .fill(DigestTheme.accent)
-                        .frame(width: 7, height: 7)
-                        .padding(.top, 5)
-                    VStack(alignment: .leading, spacing: 1) {
+                        .frame(width: 6, height: 6)
+                        .padding(.top, 4)
+                    VStack(alignment: .leading, spacing: 0) {
                         Text(item.title)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(2)
+                            .font(.caption.weight(.semibold))
+                            .lineLimit(compact ? 1 : 2)
                         Text(newsMeta(item))
-                            .font(.caption)
+                            .font(.caption2)
                             .foregroundStyle(DigestTheme.label)
                     }
                 }
             }
         }
-        .padding(12)
-        .background(DigestTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .digestCard(compact: compact)
     }
 
     private var footer: some View {
@@ -173,9 +172,9 @@ struct DigestDashboardView: View {
             Spacer()
             Text("Updated \(snapshot.generatedAt.formatted(date: .omitted, time: .shortened))")
         }
-        .font(.caption.weight(.semibold))
+        .font(.caption2.weight(.semibold))
         .foregroundStyle(DigestTheme.label)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, 2)
     }
 
     private var remindersText: String {
@@ -185,12 +184,12 @@ struct DigestDashboardView: View {
     }
 
     private func weatherStat(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: 0) {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(DigestTheme.label)
             Text(value)
-                .font(.caption.weight(.bold))
+                .font(.caption2.weight(.bold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
@@ -221,5 +220,18 @@ struct DigestDashboardView: View {
         let hours = minutes / 60
         if hours < 24 { return "\(item.source) · \(hours)h ago" }
         return item.source
+    }
+}
+
+private extension View {
+    func digestCard(compact: Bool) -> some View {
+        self
+            .padding(compact ? 8 : 9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(DigestTheme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(DigestTheme.cardBorder, lineWidth: 1.5)
+            )
     }
 }

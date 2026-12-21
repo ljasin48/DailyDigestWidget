@@ -16,7 +16,7 @@ enum SampleDigest {
 
         return DigestSnapshot(
             generatedAt: now,
-            placeName: DigestConfig.defaultPlaceName,
+            placeName: "Current Location",
             weather: WeatherSnapshot(
                 temperatureF: 41,
                 apparentF: 33,

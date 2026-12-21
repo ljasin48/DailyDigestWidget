@@ -12,7 +12,8 @@ actor DigestFetcher {
     }()
 
     func refresh() async -> DigestSnapshot {
-        async let weather = fetchWeather()
+        let place = await DigestLocationProvider.shared.currentPlace()
+        async let weather = fetchWeather(for: place)
         async let news = fetchNews()
         async let markets = fetchMarkets()
         async let crypto = fetchCrypto()
@@ -20,8 +21,16 @@ actor DigestFetcher {
         let reminders = fetchReminders()
 
         var notes: [String] = []
-        let weatherValue = await weather ?? SampleDigest.snapshot().weather
-        if await weather == nil { notes.append("Weather unavailable; showing sample weather.") }
+        let weatherValue: WeatherSnapshot
+        if place == nil {
+            weatherValue = await weather ?? DigestStore.load()?.weather ?? SampleDigest.snapshot().weather
+            notes.append("Location access needed for local weather.")
+        } else if let liveWeather = await weather {
+            weatherValue = liveWeather
+        } else {
+            weatherValue = DigestStore.load()?.weather ?? SampleDigest.snapshot().weather
+            notes.append("Weather unavailable; showing sample weather.")
+        }
 
         let newsValue = await news
         let headlines = newsValue.isEmpty ? SampleDigest.snapshot().headlines : newsValue
@@ -40,7 +49,7 @@ actor DigestFetcher {
 
         let snapshot = DigestSnapshot(
             generatedAt: Date(),
-            placeName: DigestConfig.defaultPlaceName,
+            placeName: place?.name ?? DigestConfig.unknownPlaceName,
             weather: weatherValue,
             events: calendar.items,
             remindersDueToday: reminders.count,
@@ -55,20 +64,19 @@ actor DigestFetcher {
         return snapshot
     }
 
-    private func fetchWeather() async -> WeatherSnapshot? {
-        let lat = DigestConfig.defaultLatitude
-        let lon = DigestConfig.defaultLongitude
-        let weatherURL = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(lat)&longitude=\(lon)&current=temperature_2m,weather_code,apparent_temperature&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min,uv_index_max,sunset&timezone=America/New_York&forecast_days=2&temperature_unit=fahrenheit")!
-        let aqiURL = URL(string: "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=\(lat)&longitude=\(lon)&current=us_aqi&timezone=America/New_York")!
+    private func fetchWeather(for place: DigestPlace?) async -> WeatherSnapshot? {
+        guard let place else { return nil }
+        let lat = place.latitude
+        let lon = place.longitude
+        let weatherURL = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(lat)&longitude=\(lon)&current=temperature_2m,weather_code,apparent_temperature&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min,uv_index_max,sunset&timezone=auto&forecast_days=2&temperature_unit=fahrenheit")!
+        let aqiURL = URL(string: "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=\(lat)&longitude=\(lon)&current=us_aqi&timezone=auto")!
 
         do {
             let weather: OpenMeteoForecast = try await get(weatherURL)
             let aqiResponse: OpenMeteoAQI? = try? await get(aqiURL)
-            let iso = ISO8601DateFormatter()
-            iso.formatOptions = [.withInternetDateTime, .withDashSeparatorInDate, .withColonSeparatorInTime]
             let local = DateFormatter()
             local.locale = Locale(identifier: "en_US_POSIX")
-            local.timeZone = TimeZone(identifier: "America/New_York")
+            local.timeZone = TimeZone(identifier: weather.timezone ?? place.timeZoneIdentifier) ?? .current
             local.dateFormat = "yyyy-MM-dd'T'HH:mm"
 
             let now = Date()
@@ -248,6 +256,7 @@ private struct OpenMeteoForecast: Decodable {
     var current: Current
     var hourly: Hourly
     var daily: Daily
+    var timezone: String?
 }
 
 private struct OpenMeteoAQI: Decodable {

@@ -63,7 +63,7 @@ struct DigestWidgetEntryView: View {
 
     var body: some View {
         DigestDashboardView(snapshot: entry.snapshot, compact: isCompact)
-            .padding(isCompact ? 0 : 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     private var isCompact: Bool {
